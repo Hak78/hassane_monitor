@@ -3,3 +3,6 @@
 *.keystore
 build/
 libs/*.aar
+
+# أيقونات legacy تتولد من tools/make_icon.py وقت البناء
+app/src/main/res/mipmap-*/ic_launcher*.png

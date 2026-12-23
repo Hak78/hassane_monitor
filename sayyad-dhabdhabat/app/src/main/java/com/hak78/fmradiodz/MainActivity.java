@@ -74,7 +74,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * صائد الذبذبات v0.4 — رادار واحد بإمكانيات الهاتف برك، بلا إنترنت.
+ * صائد الذبذبات v0.5 — رادار واحد بإمكانيات الهاتف برك، بلا إنترنت.
  *
  * يجمع في شاشة واحدة:
  *  - راديو FM 87.5–108 (Shizuku بلا سماعات / الراديو الأصلي بالسماعات)
@@ -191,7 +191,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         outer.setBackgroundColor(Color.rgb(10, 18, 14));
         outer.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
 
-        outer.addView(text("🎯 صائد الذبذبات  (v0.4)", 28, Color.WHITE));
+        outer.addView(text("🎯 صائد الذبذبات  (v0.5)", 28, Color.WHITE));
         outer.addView(text("كل ذبذبات تلفونك في شاشة واحدة — بلا إنترنت",
                 16, Color.rgb(165, 214, 167)));
 

@@ -21,13 +21,21 @@ mkdir -p "$WORK/classes" "$WORK/dex"
 sed 's|<manifest |<manifest package="com.hak78.fmradiodz" |' \
   app/src/main/AndroidManifest.xml > "$WORK/AndroidManifest.xml"
 
+# Legacy launcher PNGs are generated (stdlib python3), not kept in git.
+if [ ! -f app/src/main/res/mipmap-xxxhdpi/ic_launcher.png ]; then
+  python3 tools/make_icon.py
+fi
+
+"$BT/aapt2" compile --dir app/src/main/res -o "$WORK/res.zip"
+
 "$BT/aapt2" link \
   --manifest "$WORK/AndroidManifest.xml" \
   -I "$ANDROID_JAR" \
+  "$WORK/res.zip" \
   --min-sdk-version 26 \
   --target-sdk-version 34 \
-  --version-code 4 \
-  --version-name 0.4 \
+  --version-code 5 \
+  --version-name 0.5 \
   --rename-manifest-package com.hak78.fmradiodz \
   -o "$WORK/unsigned.apk"
 
